@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Conference 2026</title>
+    <style>body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #333;
+    color: #fff;
+    padding: 1rem 0;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+main {
+    width: 80%;
+    margin: 2rem auto;
+}
+
+.search-container {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+#searchInput {
+    width: 50%;
+    padding: 0.8rem;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+.schedule-container {
+    display: grid;
+    grid-gap: 1.5rem;
+}
+
+.schedule-item {
+    background: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+    transition: transform 0.2s;
+}
+
+.schedule-item:hover {
+    transform: translateY(-5px);
+}
+
+.schedule-item.break {
+    background-color: #f0f0f0;
+    text-align: center;
+}
+
+.schedule-time {
+    font-weight: bold;
+    color: #007BFF;
+    margin-bottom: 0.5rem;
+}
+
+.schedule-item h2 {
+    margin-top: 0;
+    font-size: 1.5rem;
+}
+
+.speakers {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 1rem;
+}
+
+.categories {
+    margin-bottom: 1rem;
+}
+
+.category {
+    display: inline-block;
+    background: #007BFF;
+    color: #fff;
+    padding: 0.3rem 0.6rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    margin-right: 0.5rem;
+}
+
+.description {
+    color: #666;
+}
+</style>
+</head>
+<body>
+    <header>
+        <h1>Tech Conference 2026</h1>
+        <p>A one-day event filled with amazing technical talks.</p>
+    </header>
+    <main>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search by category...">
+        </div>
+        <div id="schedule" class="schedule-.container">
+            <!-- Schedule will be generated here by JavaScript -->
+        </div>
+    </main>
+    <script>window.talksData = [
+  {
+    "title": "The Future of Artificial Intelligence",
+    "speakers": ["Dr. Evelyn Reed"],
+    "categories": ["AI", "Machine Learning"],
+    "duration": 60,
+    "description": "A deep dive into the future of AI and its potential impact on society."
+  },
+  {
+    "title": "Building Scalable Web Applications",
+    "speakers": ["John Smith", "Jane Doe"],
+    "categories": ["Web Development", "Scalability"],
+    "duration": 60,
+    "description": "Learn the best practices for building web applications that can handle millions of users."
+  },
+  {
+    "title": "Cybersecurity in a Post-Quantum World",
+    "speakers": ["Dr. Alan Grant"],
+    "categories": ["Cybersecurity", "Quantum Computing"],
+    "duration": 60,
+    "description": "Exploring the challenges and solutions for cybersecurity in the era of quantum computers."
+  },
+  {
+    "title": "The Rise of Serverless Architectures",
+    "speakers": ["Maria Garcia"],
+    "categories": ["Serverless", "Cloud Computing"],
+    "duration": 60,
+    "description": "An introduction to serverless computing and how it is changing the way we build applications."
+  },
+  {
+    "title": "Data Science for Social Good",
+    "speakers": ["Dr. Kenji Tanaka", "Dr. Olivia Chen"],
+    "categories": ["Data Science", "Social Impact"],
+    "duration": 60,
+    "description": "Discover how data science is being used to address some of the world's most pressing social problems."
+  },
+  {
+    "title": "The Ethics of AI and Automation",
+    "speakers": ["Professor David Wright"],
+    "categories": ["AI", "Ethics"],
+    "duration": 60,
+    "description": "A discussion on the ethical implications of artificial intelligence and automation."
+  }
+]
+;</script>
+    <script>document.addEventListener('DOMContentLoaded', () => {
+    const scheduleContainer = document.getElementById('schedule');
+    const searchInput = document.getElementById('searchInput');
+
+    const generateSchedule = (talks) => {
+        scheduleContainer.innerHTML = '';
+        let startTime = new Date();
+        startTime.setHours(10, 0, 0, 0);
+
+        const formatTime = (date) => {
+            return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        talks.forEach((talk, index) => {
+            if (index === 3) {
+                const lunchBreak = document.createElement('div');
+                lunchBreak.className = 'schedule-item break';
+                const lunchStartTime = new Date(startTime.getTime());
+                const lunchEndTime = new Date(lunchStartTime.getTime() + 60 * 60 * 1000);
+                lunchBreak.innerHTML = `
+                    <div class="schedule-time">${formatTime(lunchStartTime)} - ${formatTime(lunchEndTime)}</div>
+                    <h2>Lunch Break</h2>
+                `;
+                scheduleContainer.appendChild(lunchBreak);
+                startTime.setTime(lunchEndTime.getTime());
+            }
+
+            const endTime = new Date(startTime.getTime() + talk.duration * 60 * 1000);
+            const talkElement = document.createElement('div');
+            talkElement.className = 'schedule-item';
+            talkElement.dataset.categories = talk.categories.join(',').toLowerCase();
+
+            talkElement.innerHTML = `
+                <div class="schedule-time">${formatTime(startTime)} - ${formatTime(endTime)}</div>
+                <h2>${talk.title}</h2>
+                <div class="speakers">${talk.speakers.join(', ')}</div>
+                <div class="categories">
+                    ${talk.categories.map(cat => `<span class="category">${cat}</span>`).join('')}
+                </div>
+                <p class="description">${talk.description}</p>
+            `;
+            scheduleContainer.appendChild(talkElement);
+
+            startTime.setTime(endTime.getTime() + 10 * 60 * 1000); // 10 minute break
+        });
+    };
+
+    const filterTalks = () => {
+        const searchTerm = searchInput.value.toLowerCase();
+        const scheduleItems = document.querySelectorAll('.schedule-item:not(.break)');
+        scheduleItems.forEach(item => {
+            const categories = item.dataset.categories;
+            if (categories.includes(searchTerm)) {
+                item.style.display = '';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    };
+
+    searchInput.addEventListener('input', filterTalks);
+
+    generateSchedule(window.talksData);
+});
+</script>
+</body>
+</html>
